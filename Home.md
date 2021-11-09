@@ -1,4 +1,4 @@
-# WalrusInput API Reference
+# wInput API Reference
 
 ### input_check(action_index, player[OPTIONAL]) ⇒ <code>bool</code>
 Returns true if the given action is currently held down.
@@ -119,12 +119,10 @@ Gets the last pressed action's index.
 
 &nbsp;
 
-### input_get_type()
-Gets the last pressed action's index.
+### input_get_type() ⇒ <code>input_type</code>
+Gets the last pressed action's type.
 
-|Param|Type|Description|
-|---|---|---|
-|player [OPTIONAL]|real|The player this action should be checked for. Defaults to 0.|
+**Returns:** The last pressed action's type.
 
 &nbsp;
 
@@ -200,12 +198,12 @@ Gets the mouse button assigned to an action.
 
 &nbsp;
 
-### input_system_init(player_count)
+### input_system_init(player_count[OPTIONAL])
 Initializes the input system.
 
 |Param|Type|Description|
 |---|---|---|
-|player_count|real|The number of players the game will support.|
+|player_count [OPTIONAL]|real|The number of players the game will support. Defaults to 1.|
 
 &nbsp;
 
@@ -283,6 +281,15 @@ Sets the tick speed for the internal timers, which is used for things like holdi
 
 &nbsp;
 
+### input_system_set_block_mouse_input_when_unfocused(block)
+Sets if the mouse input should be blocked when the game window is unfocused, in order to prevent accidental game input.
+
+|Param|Type|Description|
+|---|---|---|
+|block|bool|Whether if the mouse input should be blocked when the game window is unfocused, or not.|
+
+&nbsp;
+
 ### input_system_get_player_count() ⇒ <code>real</code>
 Gets the number of players in the input system.
 
@@ -325,13 +332,20 @@ Gets the tick speed for the internal timers, which is used for things like holdi
 
 &nbsp;
 
+### input_system_get_block_mouse_input_when_unfocused() ⇒ <code>bool</code>
+Gets if the mouse input should be blocked when the game window is unfocused, in order to prevent accidental game input.
+
+**Returns:** Whether if the mouse input should be blocked when the game window is unfocused, or not.
+
+&nbsp;
+
 ### input_action_get_name(action_index, brackets[OPTIONAL], player[OPTIONAL])
 Returns the name of an action, based on the active input type's naming scheme. Returns empty if the game is playing an input recording.
 
 |Param|Type|Description|
 |---|---|---|
 |action_index|real|Index of the action.|
-|brackets [OPTIONAL]|real|Wrap the returned string with round or angle brackets depending on the input type. Defaults to 0.|
+|brackets [OPTIONAL]|bool|If the returned string should be wrapped with brackets or not. Defaults to false.|
 |player [OPTIONAL]|real|The player this action's name should be returned for. Defaults to 0.|
 
 &nbsp;
@@ -411,3 +425,10 @@ Returns whether if inputs are getting recorded or not.
 Returns whether if there's a recording playing back or not.
 
 **Returns:** Whether if there's a recording playing back or not.
+
+&nbsp;
+
+### mouse_in_window() ⇒ <code>bool</code>
+Returns whether if the mouse is within the boundaries of the game window or not. Always returns true on the HTML5 export.
+
+**Returns:** Whether if the mouse is within the boundaries of the game window or not.
